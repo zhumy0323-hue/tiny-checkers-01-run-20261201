@@ -68,6 +68,7 @@ def qs(b,s,a,be,pl):
  m=gen(b,s)
  if not m:return -INF+pl
  if not m[0][1]:return a
+ m.sort(key=lambda w:-len(w[1]))
  for w in m:
   x=-qs(ap(b,w),-s,-be,-a,pl+1)
   if x>a:a=x
@@ -84,18 +85,19 @@ def sr(b,s,d,a,be,pl):
   if e[2]==2 and e[1]<=a:return e[1]
  m=gen(b,s)
  if not m:return -INF+pl
+ if e and e[3] in m:m.remove(e[3]);m.insert(0,e[3])
  m.sort(key=lambda w:(-len(w[1]),-(w[0][-1]>>2) if s==1 else w[0][-1]>>2))
- o=a;f=2;g=-INF
+ o=a;f=2;g=-INF;bm=m[0]
  for w in m:
   x=-sr(ap(b,w),-s,d-1,-be,-a,pl+1)
-  if x>g:g=x
+  if x>g:g=x;bm=w
   if g>a:a=g
   if a>=be:break
  if g<=o:f=2
  elif a>=be:f=1
  else:f=0
  if len(T)>200000:T.clear()
- T[(k,s)]=(d,g,f)
+ T[(k,s)]=(d,g,f,bm)
  return g
 def txt(w):return "".join(N[q] for q in w[0])
 def choose(pos,legal):
