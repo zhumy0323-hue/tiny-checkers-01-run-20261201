@@ -57,7 +57,7 @@ def ap(b,w):
  n[l]=v
  return n
 def ev(b):return sum(V[b[q]*32+q] for q in range(32))
-T={};C=[0];BUD=12000;INF=10000
+T={};C=[0];BUD=20000;INF=10000
 class X(Exception):pass
 def qs(b,s,a,be,pl):
  C[0]+=1
@@ -103,6 +103,7 @@ def choose(pos,legal):
  s=1 if f[1]=="b" else -1
  m=gen(b,s)
  if not m:return legal[0]
+ if len(m)==1:return txt(m[0])
  C[0]=0;best=m[0]
  for d in range(1,13):
   try:
